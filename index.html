@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Statista – Statistics Portal</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+body{
+    background:#f5f7f8;
+    color:#222;
+}
+
+/* HEADER */
+header{
+    background:#0f1c1f;
+    color:#fff;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+header nav a{
+    color:#fff;
+    margin:0 10px;
+    text-decoration:none;
+    font-size:14px;
+}
+.btn-green{
+    background:#4caf50;
+    padding:8px 14px;
+    border-radius:4px;
+    color:#000;
+    font-weight:bold;
+}
+
+/* HERO */
+.hero{
+    background:#0f1c1f;
+    color:#fff;
+    padding:80px 20px;
+    text-align:center;
+}
+.hero h1{
+    font-size:42px;
+}
+.hero p{
+    margin:10px 0 30px;
+    color:#ccc;
+}
+.search{
+    display:flex;
+    justify-content:center;
+}
+.search input{
+    width:420px;
+    padding:12px;
+    border:none;
+}
+.search button{
+    padding:12px 20px;
+    border:none;
+    background:#1e88e5;
+    color:#fff;
+}
+.tags{
+    margin-top:20px;
+}
+.tags span{
+    display:inline-block;
+    background:#263238;
+    padding:6px 12px;
+    border-radius:20px;
+    margin:4px;
+    font-size:12px;
+}
+
+/* SECTION */
+.section{
+    padding:70px 40px;
+    background:#fff;
+}
+.section h2{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+/* CARDS */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+.card{
+    border:1px solid #ddd;
+    padding:20px;
+    border-radius:6px;
+    background:#fafafa;
+}
+.card h3{
+    margin-bottom:10px;
+}
+.card p{
+    font-size:14px;
+    color:#555;
+}
+
+/* STATS */
+.stats{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin-top:30px;
+}
+.stat{
+    text-align:center;
+}
+.stat h3{
+    color:#1e88e5;
+}
+
+/* FOOTER */
+footer{
+    background:#f0f0f0;
+    padding:40px;
+}
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:30px;
+}
+footer h4{
+    margin-bottom:10px;
+}
+footer a{
+    display:block;
+    font-size:14px;
+    color:#555;
+    text-decoration:none;
+    margin-bottom:6px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div><img src="data:image/png;base64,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" width="200" height="50"></div>
+    <nav>
+        <a href="#">Statistics</a>
+        <a href="#">Insights</a>
+        <a href="#">Daily Data</a>
+        <a href="#">Services</a>
+        <a href="#">Solutions</a>
+        <a class="btn-green" href="#">Prices & Access</a>
+        <a href="#">Login</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Empowering people with data</h1>
+    <p>Insights and facts across 170 industries and 150+ countries</p>
+    <div class="search">
+        <input type="text" placeholder="Find statistics, forecasts and reports">
+        <button>Statista Search</button>
+    </div>
+    <div class="tags">
+        <span>U.S. tariffs</span>
+        <span>Social media</span>
+        <span>E-commerce</span>
+        <span>AI</span>
+        <span>Netflix</span>
+        <span>Inflation</span>
+        <span>EVs</span>
+        <span>Sustainability</span>
+    </div>
+</section>
+<section class="section">
+    <strong><h1 align="center">Get facts and insights</h1></strong>
+    <div class="cards">
+        <div class="card">
+            <img src="https://cdn.statcdn.com/Statistic/1415000/1417166-blank-355.png"width="400" height="200">
+        </div>
+        <div class="cards">
+           <h2>Nationality of Nobel Peace Prize laureates 1901-2025</h2>
+            <p>Published by S. Galan, Nov 28, 2025
+The United States holds the highest number of winners of the Nobel Peace Prize, with **
+
+ winners. The most recent U.S. citizen to win the prize was former President Barack Obama in 2009. The United Kingdom holds the second-highest number of winners with ******
+
+, whereas both Switzerland and UN organizations had received ***
+
+ each. <br>In 2025, the prize was awarded to the Venezuelan politician and activist Maria Corina Machado for her work promoting democratization in Venezuela.<br> The Nobel Peace Prize is awarded annually to people or organizations who make a substantial commitment to promote peace around the world.</p>
+</div>
+</section>
+
+<section class="section">
+    <strong><h1 align="center">Consumer insights</h1></strong>
+    <div class="cards">
+        <div class="card">
+            <img src="https://cdn.statcdn.com/static/img/globalConsumerSurvey/Consumer-Insights-Header-Laptop-100.webp" width="400" height="200">
+        </div>
+        <div class="card">
+            <h1>Understand what drives consumers</h1>
+            <p>The Consumer Insights helps marketers, planners and product managers to understand consumer behavior and their interaction with brands.<br> Explore consumption and media usage on a global basis.</p>
+        </div>
+</section>
+
+<!-- OUR SERVICE -->
+<section class="section">
+    <h2>Save time & money with Statista</h2>
+    <div class="cards">
+        <div class="card">
+            <img src="https://img.freepik.com/premium-vector/trusted-company-badges-trusted-quality-logo-icon-label_526569-1705.jpg"  width="100" height="100">
+            <h3>Trusted content</h3>
+            <p>Reliable and verified statistics used by global media.</p>
+        </div>
+        <div class="card">
+            <img src="data:image/png;base64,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" width="90" height="90">
+            <h3>Industry expertise</h3>
+            <p>Over 500 experts verify and analyze the data.</p>
+        </div>
+        <div class="card">
+            <img src="data:image/png;base64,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" width="90" height="90">
+            <h3>Flatrate access</h3>
+            <p>Access data instantly in multiple formats.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONSUMER INSIGHTS -->
+<section class="section">
+    <h2>Understand what drives consumers</h2>
+    <div class="stats">
+        <div class="stat"><h3>3,000,000+</h3><p>Interviews</p></div>
+        <div class="stat"><h3>56</h3><p>Countries</p></div>
+        <div class="stat"><h3>500+</h3><p>Industries</p></div>
+        <div class="stat"><h3>15,000+</h3><p>Brands</p></div>
+    </div>
+</section>
+
+<!-- NEWS & REPORTS -->
+<section class="section">
+    <h2>Expert research in condensed form</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Brand KPI Survey</h3>
+            <p>Track brand performance indicators globally.</p>
+        </div>
+        <div class="card">
+            <h3>Media Survey</h3>
+            <p>Analyze media usage across platforms.</p>
+        </div>
+        <div class="card">
+            <h3>Pulse Survey</h3>
+            <p>Monthly insights into consumer trends.</p>
+        </div>
+    </div>
+</section>
+
+<!-- MARKET INSIGHTS -->
+<section class="section">
+    <h2>Discover data on your market</h2>
+    <p style="text-align:center;color:#555;">Comparable market data across 190+ countries.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h4>Company</h4>
+            <a href="#">About</a>
+            <a href="#">Careers</a>
+            <a href="#">Contact</a>
+        </div>
+        <div>
+            <h4>Platform</h4>
+            <a href="#">Statistics</a>
+            <a href="#">Database</a>
+            <a href="#">Sources</a>
+        </div>
+        <div>
+            <h4>Products</h4>
+            <a href="#">Reports</a>
+            <a href="#">APIs</a>
+            <a href="#">Research</a>
+        </div>
+        <div>
+            <h4>Privacy</h4>
+            <a href="#">Legal</a>
+            <a href="#">Privacy</a>
+            <a href="#">Cookies</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
